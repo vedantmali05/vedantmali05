@@ -1,0 +1,111 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[top=0.45in,bottom=0.45in,left=0.6in,right=0.6in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+% Section formatting with lines
+\titleformat{\section}{\scshape\large\raggedright}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+
+% Tight bullet spacing
+\setlist[itemize]{noitemsep, topsep=1pt, partopsep=0pt, parsep=0pt, left=1.2em}
+
+\begin{document}
+
+% ---------- HEADER ----------
+\noindent
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r}
+    \textbf{\LARGE Vedant Mali} & Email: \href{mailto:vedantmali05@gmail.com}{vedantmali05@gmail.com} \\
+    Software Engineer & Mobile: +91 9623080430 \\
+    Pune, Maharashtra, India & GitHub: \href{https://github.com/vedantmali05}{github.com/vedantmali05} \\
+    & LinkedIn: \href{https://www.linkedin.com/in/vedant-mali}{linkedin.com/in/vedant-mali}
+\end{tabular*}
+
+% ---------- SKILLS ----------
+\section*{Skills}
+\begin{itemize}
+    \item \textbf{JavaScript:} React, React Native, Node.js, Express.js, HTML5/CSS3, Tailwind CSS, REST APIs
+    \item \textbf{Python:} GenAI in LangChain, FastAPI, Streamlit, Eel IPC, Random Forest
+    \item \textbf{Databases:} PostgreSQL, MySQL, MongoDB
+    \item \textbf{Tools:} Linux, Git, GitHub, Figma
+\end{itemize}
+
+% ---------- EXPERIENCE ----------
+\section*{Work Experience}
+
+\textbf{Assistant System Engineer} $|$ \textbf{\textit{TCSL -- Hinjewadi, Pune, India}} \hfill Oct 2026--Present
+\begin{itemize}
+    \item Built a 5-module, 30+ API application using Python, FastAPI, PostgreSQL, Streamlit, and Random Forest during the Initial Learning Program (ILP).
+    \item Served as Scrum Master for the ILP cohort, running sprint planning and daily stand-ups.
+    \item \textbf{Tech Stack:} Python, FastAPI, PostgreSQL, Streamlit, Machine Learning (Random Forest)
+\end{itemize}
+
+\vspace{3pt}
+\noindent
+\textbf{Software Engineer Intern} $|$ \textbf{\textit{Coexio Systems -- Pune, India}} \hfill May--Sep 2026
+\begin{itemize}
+    \item Reduced SCADA/IIoT frontend script size by 12.5\% across a 21k LOC codebase by refactoring 100+ inline fetches into modular API service layers.
+    \item Standardized UI across 14 pages by building a centralized dark/light-theme design system.
+    \item \textbf{Tech Stack:} JavaScript (ES6+), React, REST APIs
+\end{itemize}
+
+\vspace{3pt}
+\noindent
+\textbf{UI/UX Design Intern} $|$ \textbf{\textit{Accenture -- Remote}} \hfill Feb--Mar 2025
+\begin{itemize}
+    \item Designed and prototyped UI workflows from UX research and usability analysis.
+    \item Documented user flows, design decisions, and interface improvements.
+    \item \textbf{Tools:} Figma
+\end{itemize}
+
+\vspace{3pt}
+\noindent
+\textbf{Software Trainee} $|$ \textbf{\textit{Global Soft Labs -- Remote}} \hfill Jun--Jul 2024
+\begin{itemize}
+    \item Built 4 analytics dashboards with a custom SVG/CSS graphing engine (zero external libraries) for waveforms, spectrograms, and 2D tracking.
+    \item Integrated the frontend with the Python backend via Eel IPC for dataset loading, input history, and PDF/image exports.
+    \item \textbf{Tech Stack:} JavaScript (ES6+), HTML5/CSS3, SVG, Eel IPC
+\end{itemize}
+
+% ---------- PROJECTS ----------
+\section*{Projects}
+
+\textbf{SwachhaSetu: Smart Waste Collection \& Civic Monitoring Platform}
+\begin{itemize}
+    \item Built a React admin dashboard and Expo mobile app automating waste-type reporting (MobileNetV2), nearest-bin lookup (MongoDB GeoJSON), and municipal fleet/IoT bin tracking (live GPS).
+    \item Published an IEEE Scopus-indexed paper and patent, and won 1st Prize at District Aavishkar Research Competition 2025.
+    \item \textbf{Tech Stack:} React, React Native (Expo), Node.js, Express.js, MongoDB, MobileNetV2
+\end{itemize}
+
+\vspace{3pt}
+\noindent
+\textbf{Pharmify: Pharmacy Inventory System}
+\begin{itemize}
+    \item Won 1st Prize at PRMIT\&R Visionary Data-Driven Hackathon by building a pharmacy system tracking store inventory, transactions, and finance analytics.
+    \item \textbf{Tech Stack:} React, Django, MySQL
+\end{itemize}
+
+% ---------- LEADERSHIP ----------
+\section*{Leadership \& Community}
+
+\textbf{GDG On Campus Organizer} $|$ \textbf{\textit{PRMIT\&R, Badnera--Amravati}} \hfill Sep 2024--Sep 2026
+\begin{itemize}
+    \item Led 10+ technical events focused on cloud and full-stack development, delivering workshops for 250+ students.
+    \item Managed 70+ student team members and coordinated events reaching 1000+ total participants.
+    \item Led institute to achieve Tier 1 ranking twice in national Google-led learning campaigns.
+\end{itemize}
+
+% ---------- EDUCATION ----------
+\section*{Education}
+
+\textbf{B.E. in Computer Science and Engineering} $|$ \textbf{\textit{PRMIT\&R, Badnera}} \hfill 2023--2026 \\
+\textit{CGPA: 8.11/10}
+
+\vspace{2pt}
+\noindent
+\textbf{Diploma in Computer Engineering} $|$ \textbf{\textit{Govt. Polytechnic Yavatmal}} \hfill 2020--2023 \\
+\textit{Percentage: 88.00/100}
+
+\end{document}

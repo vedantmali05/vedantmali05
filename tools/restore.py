@@ -5,7 +5,7 @@ import json
 import glob
 import shutil
 
-REPO_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_DIR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 CONFIG_FILE = os.path.join(REPO_DIR, "tracked-files.json")
 
 def load_config():

@@ -7,7 +7,7 @@ import shutil
 import subprocess
 from datetime import datetime
 
-REPO_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_DIR = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 CONFIG_FILE = os.path.join(REPO_DIR, "tracked-files.json")
 
 def run_cmd(cmd, cwd=REPO_DIR):
@@ -90,27 +90,37 @@ def main():
         print("ℹ️  No files were synced.")
         return
 
-    # Check git status
+    print("✨ Sync complete locally.")
+
+    # Only commit/push if explicitly requested via flags
+    do_commit = "--commit" in args or "-c" in args
+    do_push = "--push" in args or "-p" in args
+
+    if not (do_commit or do_push):
+        return
+
     code, status_out, _ = run_cmd("git status --porcelain")
     if not status_out:
         print("✨ Repo is already up to date. Nothing to commit.")
         return
 
-    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    commit_msg = f"Auto-sync [{target_arg}]: {timestamp}"
+    if do_commit:
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        commit_msg = f"Sync [{target_arg}]: {timestamp}"
+        print(f"\n📦 Committing changes...")
+        run_cmd("git add .")
+        code, commit_out, commit_err = run_cmd(f'git commit -m "{commit_msg}"')
+        if code != 0 and "nothing to commit" not in commit_out:
+            print(f"Error committing: {commit_err}")
+            return
 
-    print(f"\n📦 Committing & Pushing changes to GitHub...")
-    run_cmd("git add .")
-    code, commit_out, commit_err = run_cmd(f'git commit -m "{commit_msg}"')
-    if code != 0 and "nothing to commit" not in commit_out:
-        print(f"Error committing: {commit_err}")
-        return
-
-    code, push_out, push_err = run_cmd("git push origin main")
-    if code == 0:
-        print("🚀 Successfully synced and pushed to GitHub!")
-    else:
-        print(f"❌ Git push failed:\n{push_err}")
+    if do_push:
+        print(f"\n🚀 Pushing changes to GitHub...")
+        code, push_out, push_err = run_cmd("git push origin main")
+        if code == 0:
+            print("🚀 Successfully pushed to GitHub!")
+        else:
+            print(f"❌ Git push failed:\n{push_err}")
 
 if __name__ == "__main__":
     main()

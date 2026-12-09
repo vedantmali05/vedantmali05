@@ -45,28 +45,23 @@ To track a new file or directory, simply open `tracked-files.json` and add a new
 
 ---
 
-## 🔄 How to Sync Files to GitHub
+## 🔄 How to Sync Files
 
-You can run the sync script anytime to copy updated local files into the repository and automatically commit & push them to GitHub.
+You can run the sync script anytime to copy updated local files into the repository. It syncs files locally without committing or pushing unless explicitly requested.
 
-### 1. Sync ALL Tracked Files (Default)
-Run any of the following commands:
+### 1. Sync ALL Tracked Files (Local Only)
 ```bash
-./sync.sh .
+./tools/sync.sh .
 # OR
-./sync.sh
+./tools/sync.sh
 # OR using the bash alias:
 sync-repo
 ```
 
-### 2. Sync a Specific Label Only
+### 2. Sync and Optionally Commit / Push
+Pass `--commit` (`-c`) and/or `--push` (`-p`) only when explicitly requested:
 ```bash
-./sync.sh bashrc
-```
-
-### 3. Sync any Custom File (Ad-hoc)
-```bash
-./sync.sh /path/to/any/file.txt
+./tools/sync.sh --commit --push
 ```
 
 ---
@@ -77,15 +72,15 @@ If you set up a new machine or need to restore files back to your system, run `r
 
 ### 1. Restore ALL Files
 ```bash
-./restore.sh .
+./tools/restore.sh .
 # OR
-./restore.sh
+./tools/restore.sh
 ```
 *This reads `tracked-files.json` and copies files from the repository back to their local destination paths.*
 
 ### 2. Restore a Specific Label Only
 ```bash
-./restore.sh bashrc
+./tools/restore.sh bashrc
 ```
 
 ---
@@ -95,7 +90,7 @@ If you set up a new machine or need to restore files back to your system, run `r
 An alias is configured in your `~/.bashrc` for quick access from any terminal directory:
 
 ```bash
-alias sync-repo="/home/vedant/Projects/vedantmali05/sync.sh"
+alias sync-repo="/home/vedant/Projects/vedantmali05/tools/sync.sh"
 ```
 
 Simply type `sync-repo` in your terminal anytime you want to review and sync your files!
